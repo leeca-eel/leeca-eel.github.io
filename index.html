@@ -187,6 +187,18 @@
     .map-placeholder p { font-size: 0.85rem; opacity: 0.75; }
     .map-placeholder a { color: var(--usp-gold-light); font-size: 0.85rem; font-weight: 700; text-decoration: none; }
 
+    .access-card {
+      margin-top: 40px; background: #fff; border-radius: var(--radius);
+      box-shadow: var(--card-shadow); border: 1.5px solid var(--border);
+      padding: 32px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap;
+    }
+    .access-card .ac-qr { flex-shrink: 0; background: #fff; padding: 10px; border-radius: 8px; border: 1.5px solid var(--border); }
+    .access-card .ac-qr img { display: block; width: 150px; height: 150px; }
+    .access-card .ac-text { flex: 1; min-width: 220px; }
+    .access-card .ac-text .section-label { margin-bottom: 6px; }
+    .access-card .ac-text h3 { font-family: 'Merriweather', serif; font-size: 1.2rem; color: var(--usp-blue); margin-bottom: 10px; }
+    .access-card .ac-text p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 18px; }
+
     footer { background: var(--usp-blue); color: rgba(255,255,255,0.72); padding: 48px 32px 24px; }
     .footer-inner { max-width: 1060px; margin: 0 auto; }
     .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; padding-bottom: 36px; border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 24px; }
@@ -360,6 +372,7 @@
       .stats-bar { gap: 28px; padding: 18px 16px; }
       .field-group, .field-group.three { grid-template-columns: 1fr; }
       .admin-tab-panel { padding: 18px; }
+      .access-card { flex-direction: column; text-align: center; }
     }
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(24px); }
@@ -570,6 +583,19 @@
         </div>
       </div>
     </div>
+
+    <!-- ACESSO AO LABORATÓRIO -->
+    <div class="access-card">
+      <div class="ac-qr">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https%3A%2F%2Fforms.gle%2Fg1XKWU8DKqseZx4P7" alt="QR Code para o formulário de acesso ao laboratório" width="150" height="150"/>
+      </div>
+      <div class="ac-text">
+        <p class="section-label">Solicitação de acesso</p>
+        <h3>Quer utilizar o laboratório?</h3>
+        <p>Escaneie o QR code ao lado ou clique no botão abaixo para preencher o formulário de solicitação de acesso ao laboratório.</p>
+        <a href="https://forms.gle/g1XKWU8DKqseZx4P7" target="_blank" class="btn btn-blue" style="background:var(--usp-blue);color:#fff;">📝 Preencher formulário de acesso</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -628,7 +654,6 @@
       <div style="margin-top:14px;">
         <button class="btn btn-blue btn-sm" onclick="doLogin()" style="padding:11px 32px;font-size:0.95rem;">Entrar</button>
       </div>
-      <p style="margin-top:20px;font-size:0.78rem;color:var(--text-muted);">Senha padrão: <code>eel2025</code> — altere em Configurações após o primeiro acesso.</p>
       <button onclick="closeAdmin()" style="margin-top:16px;background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:0.85rem;">Cancelar</button>
     </div>
 
