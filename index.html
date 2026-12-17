@@ -179,8 +179,13 @@
     .contact-item .ci-icon { width: 44px; height: 44px; background: var(--usp-blue); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; color: #fff; }
     .contact-item h4 { font-size: 0.88rem; font-weight: 700; color: var(--usp-blue); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
     .contact-item p { font-size: 0.92rem; color: var(--text-muted); }
-    .map-embed { display: flex; flex-direction: column; gap: 10px; }
-    .map-embed iframe { width: 100%; height: 320px; border: 0; border-radius: var(--radius); box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+    .loc-grid { grid-template-columns: minmax(0,1fr) minmax(0,1.25fr); align-items: stretch; }
+    .loc-grid > div:last-child { display: flex; }
+    .map-embed { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    @media (max-width: 768px) { .loc-grid { grid-template-columns: 1fr; } }
+    @media (min-width: 769px) and (max-width: 1200px) { nav a { padding: 20px 9px; font-size: 0.8rem; } .header-titles .lab-name { font-size: 0.88rem; max-width: 270px; } }
+    @media (min-width: 769px) and (max-width: 940px) { .header-titles { display: none; } }
+    .map-embed iframe { width: 100%; flex: 1; min-height: 360px; border: 0; border-radius: var(--radius); box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
     .map-embed a { align-self: flex-end; color: var(--usp-blue); font-size: 0.85rem; font-weight: 700; text-decoration: none; }
     .map-placeholder { background: linear-gradient(135deg, var(--usp-blue) 0%, #001a40 100%); border-radius: var(--radius); height: 280px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; gap: 12px; font-size: 2rem; }
     .map-placeholder p { font-size: 0.85rem; opacity: 0.75; }
@@ -451,7 +456,7 @@
   <div class="section-inner">
     <p class="section-label">Inventário</p>
     <h2 class="section-title">Componentes Disponíveis</h2>
-    <p class="section-lead">Lista dos componentes disponíveis no laboratório, com o código impresso em cada um e onde fica guardado. Nos semicondutores e equipamentos, "Abrir" leva ao datasheet ou manual guardado na pasta do laboratório e "Pesquisar" busca o documento na internet. Itens marcados como "Descontinuado" não são mais fabricados. O acesso deve ser solicitado ao estagiário responsável.</p>
+    <p class="section-lead">Lista dos componentes disponíveis no laboratório, com o código impresso em cada um e onde fica guardado. Nos semicondutores e equipamentos, "Abrir" leva ao datasheet ou manual guardado na pasta do laboratório. Itens marcados como "Descontinuado" não são mais fabricados. O acesso deve ser solicitado ao estagiário responsável.</p>
     <div class="comp-note"><strong>Nem tudo está na lista.</strong> Parte do material do laboratório ainda não foi catalogada. Se precisar de algo que não encontrou aqui, fale com a equipe pelo e-mail <a href="mailto:Lab_elet@eel.usp.br">Lab_elet@eel.usp.br</a> ou no laboratório.</div>
     <div class="comp-controls">
       <input type="text" id="comp-search-input" placeholder="Pesquisar por nome, valor ou código (ex.: 100 nF, 4K7, 555)" oninput="compSearch()" aria-label="Pesquisar componentes"/>
@@ -500,7 +505,7 @@
     <p class="section-label">Localização & Contato</p>
     <h2 class="section-title">Encontre o Laboratório</h2>
     <p class="section-lead">O laboratório está localizado no Campus 2 (Área II) da EEL-USP, em Lorena-SP. Entre em contato com os responsáveis para agendar visitas ou solicitar acesso.</p>
-    <div class="contact-grid" style="grid-template-columns: 1.3fr 1fr;">
+    <div class="contact-grid loc-grid">
       <div class="contact-info">
         <div class="contact-item"><div class="ci-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle stroke="var(--usp-gold-light)" cx="12" cy="11" r="2"/></svg></div><div><h4>Endereço</h4><p>Prédio de Engenharia Física, sala EF-04<br>Estrada Municipal Chiquito de Aquino, nº 1000<br>Mondesir, Campus 2 (Área II) – Lorena, SP<br>CEP 12612-550</p></div></div>
         <div class="contact-item"><div class="ci-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M3 10l9-6 9 6"/><path stroke="var(--usp-gold-light)" d="M9 21v-6h6v6"/></svg></div><div><h4>Instituição</h4><p>Escola de Engenharia de Lorena<br>Universidade de São Paulo (USP)</p></div></div>
@@ -574,6 +579,7 @@ const COMPONENTS = [
   {"nome": "Gerador de funções HP 33120A", "cat": "Equipamento", "spec": "Gerador de funções e formas de onda arbitrárias", "qty": "Bancadas", "status": "ok", "ds": "https://www.dropbox.com/scl/fo/673suvybdqumvw2ibuf7l/AH-2Og5JvVU3pyJZkcutjZY/Datasheets/Manual-HP-33120A-gerador-de-funcoes.pdf?rlkey=u833nl1dgpavel5wccznlrx56&dl=0"},
   {"nome": "Multímetro Minipa ET-2082C", "cat": "Equipamento", "spec": "Multímetro digital portátil", "qty": "Bancadas", "status": "ok", "ds": "https://www.dropbox.com/scl/fo/673suvybdqumvw2ibuf7l/AOoa5xk6TPiSRnBCJGApLlA/Datasheets/ET-2082C.pdf?rlkey=u833nl1dgpavel5wccznlrx56&dl=0"},
   {"nome": "Caneta de solda (estação genérica)", "cat": "Equipamento", "spec": "Ferro de solda com controle de temperatura", "qty": "Armário da bancada de solda", "status": "ok", "ds": ""},
+  {"nome": "Fonte de alimentação Minipa MPL-3303M", "cat": "Equipamento", "spec": "Fonte DC dupla de bancada: 2 canais ajustáveis e 1 saída fixa", "qty": "Bancadas", "status": "ok", "ds": "https://www.dropbox.com/scl/fo/673suvybdqumvw2ibuf7l/AEQKJi9KICFe4RlJQ49qBUQ/Datasheets/Manual-Minipa-MPL-3303M-fonte.pdf?rlkey=u833nl1dgpavel5wccznlrx56&dl=0"},
   {"nome": "Multímetro Politerm POL-777", "cat": "Equipamento", "spec": "Multímetro digital portátil", "qty": "Bancadas", "status": "ok", "ds": ""},
   {"nome": "Multímetro Hikari HM-1000", "cat": "Equipamento", "spec": "Multímetro digital portátil · link: manual do sucessor HM-1001", "qty": "Bancadas", "status": "ok", "ds": "https://www.dropbox.com/scl/fo/673suvybdqumvw2ibuf7l/ADI1w5AIZUfSY4Fh7SAGxC4/Datasheets/Manual-Hikari-HM-1001-multimetro-sucessor-HM-1000.pdf?rlkey=u833nl1dgpavel5wccznlrx56&dl=0", "desc": true},
   {"nome": "Multímetro Minipa ET-2042D", "cat": "Equipamento", "spec": "Multímetro digital portátil", "qty": "Bancadas", "status": "ok", "ds": "https://www.dropbox.com/scl/fo/673suvybdqumvw2ibuf7l/AJrKjj9DQjuTnQuRabkpNGo/Datasheets/Manual-Minipa-ET-2042D-multimetro.pdf?rlkey=u833nl1dgpavel5wccznlrx56&dl=0"},
